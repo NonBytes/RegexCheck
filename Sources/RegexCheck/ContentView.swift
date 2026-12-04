@@ -24,6 +24,8 @@ struct ContentView: View {
                     ExplainView(store: store)
                 case .batch:
                     BatchView(store: store)
+                case .examples:
+                    ExamplesView(store: store)
                 case .library:
                     LibraryView(store: store)
                 case .docs:

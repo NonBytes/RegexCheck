@@ -143,6 +143,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     case batch = "Batch Test"
     case replace = "Find & Replace"
     case explain = "Explain Pattern"
+    case examples = "Examples"
     case library = "Pattern Library"
     case docs = "Docs"
     case history = "History"

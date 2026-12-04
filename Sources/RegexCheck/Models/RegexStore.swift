@@ -69,6 +69,15 @@ final class RegexStore {
         ]
     }
 
+    func loadExampleCase(_ example: RegexExampleCase, targetTab: AppTab = .tester) {
+        pattern = example.pattern
+        flags = example.flags
+        sampleText = example.sampleText
+        replaceTemplate = example.replaceTemplate
+        batchCases = example.batchCases
+        selectedTab = targetTab
+    }
+
     func loadPreset(_ preset: RegexPreset) {
         pattern = preset.pattern
         flags = preset.flags
