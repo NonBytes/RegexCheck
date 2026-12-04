@@ -44,15 +44,23 @@ struct ContentView: View {
         HStack(spacing: 12) {
             ZStack {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(PillTone.blue.background(isDark: isDark))
+                    .fill(
+                        LinearGradient(
+                            colors: [Color(hex: 0x3B82F6), Color(hex: 0x1D4ED8)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
                     .frame(width: 36, height: 36)
                     .overlay(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(PillTone.blue.border(isDark: isDark).opacity(0.6), lineWidth: 1)
+                            .stroke(Color.white.opacity(0.25), lineWidth: 1)
                     )
-                Image(systemName: "curlybraces.square")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(AppTheme.accentBlue)
+                    .shadow(color: Color(hex: 0x2563EB).opacity(0.25), radius: 3, y: 1)
+
+                Text("/.*/")
+                    .font(.system(size: 11, weight: .bold, design: .monospaced))
+                    .foregroundStyle(.white)
             }
 
             VStack(alignment: .leading, spacing: 2) {
