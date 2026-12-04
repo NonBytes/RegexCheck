@@ -4,17 +4,30 @@ struct ExamplesView: View {
     @Bindable var store: RegexStore
     @Environment(\.colorScheme) private var colorScheme
     @State private var searchQuery: String = ""
+    @State private var selectedCategory: String = "All"
 
     private var isDark: Bool { colorScheme == .dark }
 
+    private var categories: [String] {
+        var seen = Set<String>()
+        var list = ["All"]
+        for item in RegexExamples.all where !seen.contains(item.category) {
+            seen.insert(item.category)
+            list.append(item.category)
+        }
+        return list
+    }
+
     private var filteredExamples: [RegexExampleCase] {
         let q = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard !q.isEmpty else { return RegexExamples.all }
-        return RegexExamples.all.filter {
-            $0.title.lowercased().contains(q)
-            || $0.category.lowercased().contains(q)
-            || $0.description.lowercased().contains(q)
-            || $0.pattern.lowercased().contains(q)
+        return RegexExamples.all.filter { item in
+            let matchesCat = selectedCategory == "All" || item.category == selectedCategory
+            guard matchesCat else { return false }
+            guard !q.isEmpty else { return true }
+            return item.title.lowercased().contains(q)
+                || item.category.lowercased().contains(q)
+                || item.description.lowercased().contains(q)
+                || item.pattern.lowercased().contains(q)
         }
     }
 
@@ -35,7 +48,7 @@ struct ExamplesView: View {
                     Image(systemName: "magnifyingglass")
                         .font(.system(size: 12))
                         .foregroundStyle(AppTheme.secondaryText(isDark: isDark))
-                    TextField("Filter examples (e.g. Email, Thai, JWT, Password)...", text: $searchQuery)
+                    TextField("Filter 50 examples (e.g. Email, Thai, JWT, AWS, Log)...", text: $searchQuery)
                         .textFieldStyle(.plain)
                         .font(.system(size: 13))
                         .foregroundStyle(AppTheme.primaryText(isDark: isDark))
@@ -50,6 +63,22 @@ struct ExamplesView: View {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(AppTheme.border(isDark: isDark), lineWidth: 1)
                 )
+
+                FlowLayout(spacing: 8) {
+                    ForEach(categories, id: \.self) { cat in
+                        let isSelected = selectedCategory == cat
+                        Button {
+                            selectedCategory = cat
+                        } label: {
+                            PillBadge(
+                                text: cat,
+                                tone: isSelected ? .purple : .neutral,
+                                isCapsule: true
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
 
                 VStack(spacing: 12) {
                     ForEach(filteredExamples) { example in
